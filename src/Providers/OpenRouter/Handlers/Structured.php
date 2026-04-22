@@ -67,6 +67,9 @@ class Structured
                 'messages' => (new MessageMap($request->messages(), $request->systemPrompts()))(),
                 'max_tokens' => $request->maxTokens(),
                 'structured_outputs' => true,
+                // Ask OpenRouter to include usage.cost in the response (USD).
+                // See https://openrouter.ai/docs/use-cases/usage-accounting
+                'usage' => ['include' => true],
             ], $this->buildRequestOptions($request, [
                 'response_format' => [
                     'type' => 'json_schema',

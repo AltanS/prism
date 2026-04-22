@@ -104,6 +104,9 @@ class Text
                 'model' => $request->model(),
                 'messages' => (new MessageMap($request->messages(), $request->systemPrompts()))(),
                 'max_tokens' => $request->maxTokens(),
+                // Ask OpenRouter to include usage.cost in the response (USD).
+                // See https://openrouter.ai/docs/use-cases/usage-accounting
+                'usage' => ['include' => true],
             ], $this->buildRequestOptions($request))
         );
 
